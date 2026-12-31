@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #111317;
+    font-family: 'Rubik', system-ui, -apple-system, sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+.font-rivals {
+  font-family: 'Fredoka', 'Rubik', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-display {
+  font-family: 'Rubik', sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Signature Roblox crisp black outline on HUD numbers & labels */
+.rivals-stroke {
+  text-shadow:
+    -1.5px -1.5px 0 #090a0d,
+    1.5px -1.5px 0 #090a0d,
+    -1.5px 1.5px 0 #090a0d,
+    1.5px 1.5px 0 #090a0d,
+    0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+.rivals-stroke-sm {
+  text-shadow:
+    -1px -1px 0 #090a0d,
+    1px -1px 0 #090a0d,
+    -1px 1px 0 #090a0d,
+    1px 1px 0 #090a0d;
+}
+
+/* Authentic Roblox dark translucent UI panel */
+.rivals-panel {
+  background-color: rgba(20, 22, 26, 0.88);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.game-touch-layer {
+  touch-action: none;
+}
+
+@keyframes rivalsDamagePop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.75);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -14px) scale(1.22);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -52px) scale(0.95);
+  }
+}
+
+.animate-damage {
+  animation: rivalsDamagePop 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hitPop {
+  0% {
+    transform: translate(-50%, -50%) scale(1.38);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.88);
+    opacity: 0;
+  }
+}
+
+.animate-hitmarker {
+  animation: hitPop 0.15s ease-out forwards;
+}
+
+@keyframes elimPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.82);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.06);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -8px) scale(0.95);
+  }
+}
+
+.animate-elim {
+  animation: elimPop 2.0s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.armory-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.armory-scroll::-webkit-scrollbar-track {
+  background: rgba(12, 14, 18, 0.7);
+  border-radius: 999px;
+}
+.armory-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+}
+.armory-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
